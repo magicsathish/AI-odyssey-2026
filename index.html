@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Magic Sathish — 2026 AI Odyssey (v2.4.1)</title>
+<meta name="description" content="Magic Sathish — 2026 AI Odyssey: 131 Spark Works, 13,155 Digital Assets (11.06 GB), and 820+ Active Build Hours — 100% Mobile-Only R&D Lab Built with Google Gemini.">
+<meta property="og:title" content="Magic Sathish — 2026 AI Odyssey">
+<meta property="og:description" content="131 Spark Works · 13,155 Assets (11.06 GB) · 820+ Active Hrs · Mobile-Only One-Man R&D Lab Built with Google Gemini.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Magic Sathish — 2026 AI Odyssey">
+<meta name="twitter:description" content="131 Spark Works · 13,155 Assets (11.06 GB) · 820+ Hrs · Built with Google Gemini.">
+<meta name="twitter:image" content="./banner.png">
+<style>
+  :root {
+    --bg: #06080e;
+    --surface: #0e1320;
+    --surface-2: #151c2f;
+    --border: rgba(255,255,255,0.08);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --gold: #f5b942;
+    --cyan: #38bdf8;
+    --emerald: #34d399;
+    --violet: #a78bfa;
+    --rose: #fb7185;
+    --amber: #fb923c;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Tamil", sans-serif;
+    background: radial-gradient(circle at top right, rgba(245,185,66,0.13), transparent 40%),
+                radial-gradient(circle at top left, rgba(56,189,248,0.11), transparent 36%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 92px;
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    backdrop-filter: blur(14px);
+    background: rgba(6,8,14,0.90);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--gold), #e879f9);
+    display: grid; place-items: center; font-weight: 900; color: #07090f; font-size: 13px;
+  }
+  .brand-title { font-size: 14px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 10.5px; color: var(--emerald); font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .shield-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .icon-btn:active { transform: scale(0.96); }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .tab-panel { display: none; flex-direction: column; gap: 14px; }
+  .tab-panel.active { display: flex; }
+
+  .hero-bento {
+    background: linear-gradient(145deg, rgba(21,28,47,0.96), rgba(10,14,24,0.98));
+    border: 1px solid rgba(245,185,66,0.32);
+    border-radius: 22px; padding: 20px 18px;
+  }
+  .pill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
+    color: var(--emerald); background: rgba(52,211,153,0.12);
+    border: 1px solid rgba(52,211,153,0.3);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero-bento h1 { font-size: 24px; line-height: 1.24; font-weight: 900; margin-bottom: 6px; }
+  .hero-sub { font-size: 12.5px; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+  .hero-bento p { font-size: 12.5px; color: var(--muted); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi { background: rgba(6,8,14,0.58); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+  .kpi.highlight { border-color: rgba(245,185,66,0.45); background: rgba(245,185,66,0.06); }
+  .kpi-num { font-size: 24px; font-weight: 900; line-height: 1.1; }
+  .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .kpi-note { font-size: 10px; color: var(--gold); margin-top: 3px; font-weight: 700; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  .card h2 { font-size: 14.5px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .card h2 small { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+  .story-chapter {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 14px; padding: 14px; margin-bottom: 11px;
+  }
+  .story-chapter:last-child { margin-bottom: 0; }
+  .story-chapter h3 { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
+  .story-chapter p { font-size: 12.5px; color: #dbe4f0; margin-bottom: 6px; }
+  .story-chapter p:last-child { margin-bottom: 0; }
+  .story-chapter ul { padding-left: 16px; font-size: 12.2px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
+
+  .proj-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .proj-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 13px 14px;
+  }
+  .proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .proj-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .proj-hrs {
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    background: rgba(245,185,66,0.12); color: var(--gold); border: 1px solid rgba(245,185,66,0.3);
+    white-space: nowrap;
+  }
+  .proj-desc { font-size: 12px; color: var(--muted); }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
+
+  .bars-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; height: 150px; padding-top: 18px; }
+  .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .bar-val { font-size: 9px; color: var(--muted); font-weight: 700; }
+  .bar-fill { width: 100%; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--cyan), rgba(56,189,248,0.28)); min-height: 4px; }
+  .bar-fill.peak { background: linear-gradient(180deg, var(--gold), rgba(245,185,66,0.35)); }
+  .bar-lbl { font-size: 9.5px; color: var(--muted); font-weight: 700; }
+
+  .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+  .mini-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+  .mini-stat .v { font-size: 16px; font-weight: 900; color: var(--gold); }
+  .mini-stat .k { font-size: 11px; color: var(--muted); }
+
+  .pillar-item { margin-bottom: 12px; }
+  .pillar-item:last-child { margin-bottom: 0; }
+  .pillar-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; gap: 8px; }
+  .pillar-desc { font-size: 11px; color: var(--muted); margin-top: 3px; }
+  .track { height: 9px; background: rgba(255,255,255,0.06); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; }
+
+  .shield-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .shield-box { border-radius: 12px; padding: 12px; font-size: 11.5px; border: 1px solid var(--border); background: var(--surface-2); }
+  .shield-box.safe { border-color: rgba(52,211,153,0.3); }
+  .shield-box.redacted { border-color: rgba(251,113,133,0.3); }
+  .shield-box h3 { font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+  .shield-box ul { padding-left: 16px; color: var(--muted); display: flex; flex-direction: column; gap: 3px; }
+
+  .asset-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 12.5px; }
+  .asset-row:last-child { border-bottom: none; }
+
+  .btn-primary { background: linear-gradient(135deg, var(--gold), #f97316); color: #07090f; border: none; border-radius: 12px; padding: 11px 16px; font-size: 13px; font-weight: 900; cursor: pointer; width: 100%; }
+  .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; width: 100%; }
+  .hours-banner { background: rgba(52,211,153,0.10); border: 1px solid rgba(52,211,153,0.35); border-radius: 14px; padding: 12px 14px; font-size: 12px; color: #a7f3d0; }
+  .canvas-wrap { display: flex; justify-content: center; margin: 10px 0; }
+  canvas { max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); }
+
+  .collapse-btn { width: 100%; text-align: left; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .collapse-body { display: none; margin-top: 10px; }
+  .collapse-body.open { display: block; }
+
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 50; background: rgba(10,14,24,0.96); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(8px + env(safe-area-inset-bottom)); }
+  .nav-btn { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 2px; cursor: pointer; border-radius: 10px; }
+  .nav-btn.active { color: var(--gold); background: rgba(245,185,66,0.10); }
+  .nav-ico { font-size: 16px; line-height: 1; }
+  .footer-note { text-align: center; font-size: 10.5px; color: var(--muted); padding: 4px 10px 10px; }
+
+  @media (max-width: 440px) {
+    .shield-grid { grid-template-columns: 1fr; }
+    .bars-12 { gap: 3px; }
+    .bar-val { font-size: 8px; }
+  }
+
+  .text-archive-note {
+    margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+    background: rgba(167,139,250,0.09); border: 1px solid rgba(167,139,250,0.32);
+    font-size: 12px; line-height: 1.55; color: #ddd6fe;
+  }
+  .text-archive-note b { color: #f5f3ff; }
+  .output-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+  @media (min-width: 560px) { .output-strip { grid-template-columns: repeat(4, 1fr); } }
+  .out-chip {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 8px; text-align: center;
+  }
+  .out-chip .ov { font-size: 16px; font-weight: 900; color: var(--gold); }
+  .out-chip .ok { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .proj-meta { font-size: 11px; color: var(--cyan); font-weight: 700; margin-bottom: 6px; }
+  .challenge-item {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 13px; padding: 11px 12px; margin-bottom: 8px;
+  }
+  .challenge-item:last-child { margin-bottom: 0; }
+  .challenge-q { font-size: 12.5px; font-weight: 800; color: var(--gold); margin-bottom: 3px; }
+  .challenge-a { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .scope-note {
+    background: rgba(245,185,66,0.08); border: 1px solid rgba(245,185,66,0.32);
+    border-radius: 13px; padding: 10px 12px; font-size: 11.8px; color: #fde68a;
+    line-height: 1.5; margin-bottom: 12px;
+  }
+  .works-search {
+    width: 100%; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 13px; margin-bottom: 10px; outline: none;
+  }
+  .works-search:focus { border-color: var(--cyan); }
+  .chip-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+  }
+  .filter-chip {
+    background: var(--surface-2); color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 11px; font-size: 11.2px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .filter-chip.active {
+    background: rgba(56,189,248,0.16); color: #e0f2fe;
+    border-color: var(--cyan);
+  }
+  .works-count {
+    font-size: 11.5px; color: var(--muted); margin-bottom: 10px; font-weight: 700;
+  }
+  .works-grid {
+    display: grid; grid-template-columns: 1fr; gap: 8px;
+    max-height: 520px; overflow-y: auto; padding-right: 2px;
+  }
+  @media (min-width: 620px) { .works-grid { grid-template-columns: repeat(2, 1fr); } }
+  .work-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .work-title { font-size: 12.3px; font-weight: 700; color: var(--text); line-height: 1.38; }
+  .work-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 10.6px; color: var(--muted); }
+  .work-cat { font-weight: 700; }
+  .work-st { padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; border: 1px solid transparent; }
+  .st-C { background: rgba(52,211,153,0.12); color: #6ee7b7; border-color: rgba(52,211,153,0.3); }
+  .st-A { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.32); }
+  .st-X { background: rgba(148,163,184,0.14); color: #cbd5e1; border-color: rgba(148,163,184,0.28); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">26</div>
+    <div>
+      <div class="brand-title">Magic Sathish — 2026 AI Odyssey</div>
+      <div class="brand-sub"><span class="shield-dot"></span> Built with Google Gemini · v2.4.1</div>
+    </div>
+  </div>
+  <button class="icon-btn" id="fsBtn" title="Fullscreen">⛶</button>
+</header>
+
+<main class="container">
+
+  <!-- TAB 1: OVERVIEW -->
+  <section class="tab-panel active" id="tab-overview">
+    <div class="hero-bento">
+      <div class="pill-tag">✦ Built with Google Gemini · 2026 AI Portfolio</div>
+      <h1>Magic Sathish<br>2026 AI Odyssey</h1>
+      <div class="hero-sub">Sathish Kumar Pazhanisamy · Chief AI Systems Architect · Mobile-Only One-Man R&amp;D Lab</div>
+      <p>2026-ஆம் ஆண்டில் மொபைல்-மட்டும் (Mobile-Only) சூழலில் 6 முதன்மைத் துறைகளில் உருவாக்கப்பட்ட <b>131 Spark படைப்புகள்</b>, <b>13,155 டிஜிட்டல் கோப்புகள் (11.06 GB)</b> மற்றும் <b>820+ Active உழைப்பு மணி நேரங்களின்</b> முழுமையான போர்ட்ஃபோலியோ சுருக்கம்.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi highlight">
+          <div class="kpi-num" style="color:var(--gold);">20,521+</div>
+          <div class="kpi-lbl">2026 AI செயல்பாடுகள்</div>
+          <div class="kpi-note">+143.2% (ஜூலை → டிசம்பர்)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" id="kpiHours" style="color:var(--cyan);">820.0+ hrs</div>
+          <div class="kpi-lbl">Active மணி நேரங்கள்</div>
+          <div class="kpi-note" id="kpiHoursNote">244 நாட்கள் · 1,046 அமர்வுகள்</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" style="color:var(--emerald);">131</div>
+          <div class="kpi-lbl">தனித்த ஆய்வுப் பணிகள்</div>
+          <div class="kpi-note">6 முதன்மைத் துறைகள்</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num" style="color:var(--violet);">13,155</div>
+          <div class="kpi-lbl">உருவாக்கிய கோப்புகள்</div>
+          <div class="kpi-note">11.06 GB (10.80 GiB) காப்பகம்</div>
+        </div>
+      </div>
+      <div class="text-archive-note">
+        💬 <b>உரையாடல் உரைத் தரவு மட்டுமே 123+ MB:</b> ஆடியோ, புத்தகங்கள், படங்கள், வீடியோக்கள், APK-கள், ZIP-கள் ஆகிய <b>11.06 GB</b> டிஜிட்டல் கோப்புகளைத் தவிர்த்து, உரை வடிவ உரையாடல் பதிவுகள் மட்டுமே (<b>21,404+</b> all-time / <b>20,521+</b> 2026) 123+ MB அளவுடையது.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>மாதவாரி செயல்பாட்டு வேகம் <small>2026 · IST</small></h2>
+      <div class="bars-12" id="monthlyBars"></div>
+      <div class="stat-row">
+        <div class="mini-stat">
+          <div class="v">695</div>
+          <div class="k">உச்ச நாள்: 2026-12-03</div>
+        </div>
+        <div class="mini-stat">
+          <div class="v">11:00 PM</div>
+          <div class="k">உச்ச நேரம் (1,611 பதிவுகள்)</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- TAB 2: ARCHITECT PORTFOLIO -->
+  <section class="tab-panel" id="tab-portfolio">
+    <div class="card">
+      <h2>ஆர்க்கிடெக்ட் நிபுணத்துவம் — Unwrapped <small>One-Man R&amp;D Lab</small></h2>
+
+      <div class="story-chapter">
+        <h3>1. தொடக்கமும் அடையாளமும்</h3>
+        <p><b>Sathish Kumar Pazhanisamy (Magic Sathish)</b> — பாரம்பரிய மென்பொருள் நிறுவனப் பின்னணியோ நேரடி கோடிங் பயிற்சியோ இல்லாமல், முழுக்க முழுக்க <b>மொபைல் போனை மட்டுமே</b> மையமாகக் கொண்டு பல AI முகவர்களை ஒரு ஒழுங்குபடுத்தப்பட்ட பொறியியல் குழு போல வழிநடத்தும் சுயாதீனக் கட்டமைப்பாளர்.</p>
+        <p>சிஸ்டம்/பிசி இல்லாமல் மொபைலிலிருந்தே CI/CD, GitHub களஞ்சியங்கள் மற்றும் Offline செயலிகளை நிர்வகிக்கும் <b>தனிப்பயன் கட்டுப்பாட்டுக் கருவிகளை</b> உருவாக்கிச் செயல்படுகிறார்.</p>
+      </div>
+
+      <div class="story-chapter">
+        <h3>2. AI ஆளுகை &amp; Red-Team கட்டுப்பாடு</h3>
+        <p>AI பல நேரங்களில் மிகைப்படுத்தப்பட்ட பதில்கள், தவறான அனுமானங்கள் மற்றும் அரைகுறைத் தீர்வுகளைத் தரும் என்ற நடைமுறை உண்மையை உணர்ந்து, சொந்தமாக ஒரு <b>AI Governance Constitution</b> உருவாக்கியவர்:</p>
+        <ul>
+          <li><b>GR Approve Gate:</b> அனுமதியின்றி எந்தக் குறியீடும் கோப்பும் மாற்றப்படக் கூடாது.</li>
+          <li><b>Cold Feasibility &amp; Zero-Sycophancy:</b> முடியாததை நேர்மையாக "முடியாது" எனச் சொல்லும் கட்டுப்பாடு.</li>
+          <li><b>Contradiction Clarification:</b> முரண்பாடுகள் வந்தால் அவசரமாகச் செயல்படாமல் சாதக பாதகங்களைக் கேட்டுத் தெளிவுபெறும் முறை.</li>
+          <li><b>Strict Non-Destructive Versioning &amp; Zero-Truncation:</b> பழைய பாதுகாப்பான பதிப்புகளை அழிக்காமல் படிநிலை மேம்பாடு.</li>
+          <li><b>Multi-Layer Red-Team Audits:</b> வெளியீட்டிற்கு முன் பாதுகாப்பு, கணிதம் மற்றும் பயனர் அனுபவத்தைச் சுயாதீனமாகச் சரிபார்க்கும் தணிக்கை முறை.</li>
+        </ul>
+      </div>
+
+      <div class="story-chapter">
+        <h3>3. தனித்துவ வியூகம்: Human → Tool → AI</h3>
+        <p>ஒரே வேலையை AI-இடம் மீண்டும் மீண்டும் கேட்காமல், <b>AI-ஆல் நிலையாகச் செய்ய முடியாத பணிகளுக்கெனத் தனித் துணைக் கருவிகளை (Custom Tools &amp; Control Studios) முதலில் உருவாக்கி</b>, அவற்றில் நேரடியாகச் செயல்பட்டு, அதன் வெளியீட்டை மீண்டும் AI-க்கு உள்ளீடாகக் கொடுத்துத் தொடர் முன்னேற்றம் காண்பதே இவரது முதன்மை வியூகம்.</p>
+        <p>மொபைல் GPU/RAM வரம்புகளைச் சமாளிக்க <b>Modular / Lazy-Load</b>, <b>Pause-and-Overlay (0% GPU idle)</b>, மற்றும் <b>Offline-First</b> கட்டமைப்புகளை நடைமுறையில் வடிவமைத்துள்ளார்.</p>
+      </div>
+
+      <div class="story-chapter">
+        <h3>4. இலக்கும் அடுத்த கட்டமும்</h3>
+        <p>தனித்தனி தொழில்நுட்பச் சோதனைகளிலிருந்து அடுத்த கட்டமாக, தரம் வாய்ந்த தயாரிப்புகளைத் தேர்ந்தெடுத்துப் பொதுப் பயனர்களுக்கு எளிய <b>Consumer UI/UX</b>-உடன் கொண்டு சேர்க்கும் <b>Execution &amp; Real-World Impact</b> கட்டத்தை நோக்கி நகர்கிறார்.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2026 முக்கியத் திட்ட வகைகள் <small>6 துறைகள் · தோராய உழைப்பு மணி நேரம்</small></h2>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">ஆறு முதன்மைத் துறைகளில் உருவாக்கப்பட்ட முக்கியத் திறன்களும், கட்டமைப்புச் சாதனைகளும் கீழே தொகுக்கப்பட்டுள்ளன.</p>
+      <div class="output-strip" style="margin-bottom:14px;">
+        <div class="out-chip"><div class="ov">131</div><div class="ok">AI பணித் தொடர்கள்<br>(97.7% நிறைவு)</div></div>
+        <div class="out-chip"><div class="ov" style="color:#fb923c;">21 APK</div><div class="ok">Android தொகுப்புகள்<br>(173.3 MB)</div></div>
+        <div class="out-chip"><div class="ov" style="color:#2dd4bf;">173 HTML</div><div class="ok">Offline வலைச் செயலிகள்<br>(65.4 MB)</div></div>
+        <div class="out-chip"><div class="ov" style="color:#38bdf8;">8,956 WAV</div><div class="ok">ஆடியோ கோப்புகள்<br>(3.06 GB)</div></div>
+      </div>
+      <div class="proj-grid" id="projectGrid"></div>
+      <div style="margin-top:16px;">
+        <h3 style="font-size:13.5px;font-weight:800;margin-bottom:8px;color:var(--text);">⚙️ நிஜ மொபைல் சவால்கள் → எடுத்த தீர்வுகள்</h3>
+        <div class="challenge-item">
+          <div class="challenge-q">1. Android மொபைலில் SpeechSynthesis நின்றுபோகும் சிக்கல்</div>
+          <div class="challenge-a">சீரான வரிசை (queue), தானியங்கி audio-unlock மற்றும் fallback இயந்திரம் வழியாக தடையற்ற தமிழ் குரல்வழி அனுபவமாக மாற்றப்பட்டது.</div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-q">2. மொபைல் GPU/RAM வரம்பிற்குள் 3D காட்சிகள்</div>
+          <div class="challenge-a">Modular / Lazy-Load மற்றும் Pause-and-Overlay கட்டமைப்பைப் பயன்படுத்தி கனமான 3D உலகங்களையும் மொபைல் உலாவியில் சீராக இயங்கும் வகையில் பிரித்தெடுக்கப்பட்டது.</div>
+        </div>
+        <div class="challenge-item">
+          <div class="challenge-q">3. PC இல்லாமலே CI/CD &amp; APK கட்டமைப்பு</div>
+          <div class="challenge-a">மொபைல் கட்டுப்பாட்டு ஸ்டுடியோக்கள் மற்றும் Cloud Build workflow-கள் மூலம் கோப்பு மாற்றம் முதல் வெளியீட்டுச் சரிபார்ப்பு வரை அனைத்தும் மொபைலிலிருந்தே நிர்வகிக்கப்பட்டது.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2026 Spark படைப்புகள் — முழுப் பட்டியல் <small>131 / 131 (Dec 29)</small></h2>
+      <div class="scope-note">
+        📌 <b>குறிப்பு:</b> இதில் <b>2026 Spark</b>-இல் உருவாக்கப்பட்ட <b>131 பணித் தொடர்கள்</b> துறைவாரியாகக் காட்சிப்படுத்தப்பட்டுள்ளன. சாதாரண Gemini உரையாடல்கள் மற்றும் மூன்றாம் தரப்பு <b>HTML-to-APK</b> கருவிகள் வழியே உருவாக்கிய கூடுதல் செயலிகள் இதில் தனித்தனியாகக் கணக்கிடப்படவில்லை.
+      </div>
+      <input type="text" class="works-search" id="worksSearch" placeholder="🔍 படைப்பு அல்லது துறையைத் தேடு (எ.கா: Arivorium, 3D, தமிழ், Kotlin)..." />
+      <div class="chip-row" id="worksChips"></div>
+      <div class="works-count" id="worksCount"></div>
+      <div class="works-grid" id="worksGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PILLARS & ASSETS -->
+  <section class="tab-panel" id="tab-assets">
+    <div class="card">
+      <h2>6 Intellectual Asset துறைகள் <small>131 பணிகள் · +143.2% வளர்ச்சி</small></h2>
+      <div id="pillarList"></div>
+      <div class="stat-row">
+        <div class="mini-stat"><div class="v" style="color:var(--cyan);">+143.2%</div><div class="k">ஜூலை → டிசம்பர் (2.43×)</div></div>
+        <div class="mini-stat"><div class="v" style="color:var(--emerald);">97.7%</div><div class="k">நிறைவு விகிதம் (128 / 131)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>உருவாக்கிய டிஜிட்டல் சொத்துகள் <small>13,155 கோப்புகள் · 11.06 GB</small></h2>
+      <div id="assetList"></div>
+    </div>
+
+    <div class="card">
+      <button class="collapse-btn" id="toggleMethod">
+        <span>ℹ️ கணக்கீட்டு வெளிப்படைத்தன்மை &amp; எல்லைகள்</span>
+        <span id="methodArrow">▾</span>
+      </button>
+      <div class="collapse-body" id="methodBody">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">• <b>20,521+</b> என்பது 2026-ஆம் ஆண்டில் பதிவான மொத்த AI செயல்பாடுகள் (Jan–Dec 22 முழுத் தரவு + Dec 23–29 தொடர் பணிகள்).</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">• <b>820.0+ Active மணி நேரங்கள்</b> 30-நிமிட session-gap விதிப்படி கணக்கிடப்பட்டுள்ளது (நீண்ட ஒரே அமர்வு: <b>10.9 மணி</b>).</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:6px;">• துறைவாரி மணி நேரத்தில் <b>General, Core Systems &amp; Unclassified (563.3 மணி)</b> என்பது keyword fallback பிரிவாகும்; தனித்தனித் திட்ட வாரியான துல்லிய மணி நேரம் இதில் இல்லை.</p>
+        <p style="font-size:12px;color:var(--muted);">• <b>11,059.81 MB</b> (<b>13,155 கோப்புகள்</b>) என்பது Dec 29 வரை உருவாக்கப்பட்ட மொத்த அளவு (<b>11.06 GB</b> decimal / <b>10.80 GiB</b> binary — Dec 22 அடிப்படை 6.75 GB + Dec 23–29 புதிய கோப்புகள் 4.31 GB).</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px;">• ஆடியோ, புத்தகங்கள், படங்கள், வீடியோக்கள், APK &amp; ZIP-களைத் தவிர்த்து, உரை வடிவ உரையாடல் பதிவுத் தரவு மட்டுமே <b>123+ MB</b> (21,404+ all-time / 20,521+ 2026 பதிவுகள்).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: HOURS LAB -->
+  <section class="tab-panel" id="tab-hours">
+    <div class="card">
+      <h2>உண்மையான Active Hours பகுப்பாய்வு <small>சரிபார்க்கப்பட்ட தரவு</small></h2>
+      <div class="hours-banner">
+        ✓ <b>820.0+ Active மணி நேரத் தரவு</b> (244+ நாட்கள் · 1,046+ அமர்வுகள்) 100% ஆஃப்லைன் பகுப்பாய்வுக்காக இணைக்கப்பட்டுள்ளது.
+      </div>
+    </div>
+
+    <div class="card" id="hoursBreakdownCard" style="display:none;">
+      <h2>மாதவாரி Active Hours <small>30-நிமிட இடைவெளி விதி</small></h2>
+      <div class="bars-12" id="hoursBars"></div>
+      <div class="stat-row" id="hoursStatsRow"></div>
+    </div>
+
+    <div class="card" id="pillarHoursCard" style="display:none;">
+      <h2>துறைவாரி தோராய உழைப்பு மணி நேரங்கள் <small>keyword அடிப்படை (General = fallback)</small></h2>
+      <div id="pillarHoursList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SHARE CARD -->
+  <section class="tab-panel" id="tab-share">
+    <div class="card">
+      <h2>பகிர்வு அட்டை (1080×1920 PNG) <small>Magic Sathish · 2026</small></h2>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">WhatsApp Status, LinkedIn அல்லது Instagram-ல் பகிர ஏற்ற <b>Magic Sathish — 2026 AI Odyssey</b> சுருக்க அட்டை.</p>
+      <div class="canvas-wrap">
+        <canvas id="shareCanvas" width="1080" height="1920"></canvas>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+        <button class="btn-primary" id="downloadPngBtn">⬇️ PNG அட்டையைப் பதிவிறக்கு</button>
+        <button class="btn-secondary" id="redrawBtn">🔄 அட்டையைப் புதுப்பி</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">Magic Sathish — 2026 AI Odyssey · Built with Google Gemini · v2.4.1 · 100% Offline</div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="overview"><span class="nav-ico">📊</span><span>சுருக்கம்</span></button>
+  <button class="nav-btn" data-tab="portfolio"><span class="nav-ico">🧠</span><span>போர்ட்ஃபோலியோ</span></button>
+  <button class="nav-btn" data-tab="assets"><span class="nav-ico">📦</span><span>சொத்துகள்</span></button>
+  <button class="nav-btn" data-tab="hours"><span class="nav-ico">⏱️</span><span>மணி நேரம்</span></button>
+  <button class="nav-btn" data-tab="share"><span class="nav-ico">🖼️</span><span>பகிர்</span></button>
+</nav>
+
+<script>
+const MONTHS_2026 = [{"m": "2026-01", "lbl": "01", "count": 116}, {"m": "2026-02", "lbl": "02", "count": 162}, {"m": "2026-03", "lbl": "03", "count": 207}, {"m": "2026-04", "lbl": "04", "count": 72}, {"m": "2026-05", "lbl": "05", "count": 57}, {"m": "2026-06", "lbl": "06", "count": 290}, {"m": "2026-07", "lbl": "07", "count": 2258}, {"m": "2026-08", "lbl": "08", "count": 1772}, {"m": "2026-09", "lbl": "09", "count": 3155}, {"m": "2026-10", "lbl": "10", "count": 3383}, {"m": "2026-11", "lbl": "11", "count": 3557}, {"m": "2026-12", "lbl": "12", "count": 5492}];
+
+const PILLARS = [
+  { name: "Android & Mobile Architecture", count: 35, color: "#38bdf8", desc: "நவீன செயலிகள், மொபைல் கட்டமைப்புகள் & UI இயக்கங்கள்" },
+  { name: "Language, Education & Research", count: 31, color: "#34d399", desc: "கல்வி, தமிழ் ஆராய்ச்சி, பாடத்திட்டம் & அறிவியல் ஆய்வுகள்" },
+  { name: "Security, Privacy & Cryptography", count: 25, color: "#fb7185", desc: "தரவுப் பாதுகாப்பு, குறியாக்கம் & ஆப் தணிக்கை ஆய்வுகள்" },
+  { name: "3D, Audio & Multimodal AI", count: 21, color: "#a78bfa", desc: "3D காட்சிப்படுத்தல், குரல் & AI உருவாக்க முயற்சிகள்" },
+  { name: "Business & Event Automation", count: 10, color: "#f5b942", desc: "வணிக மேலாண்மை, கணக்கியல் & நிகழ்வு ஒருங்கிணைப்பு" },
+  { name: "Core Systems & Governance", count: 9, color: "#fb923c", desc: "கோப்பு அமைப்பு, பணி விதிகள் & ஒருங்கிணைப்பு" }
+];
+
+const PROJECTS = [
+  {
+    title: "Android & Mobile கட்டுப்பாட்டுச் செயலிகள்",
+    meta: "33 பணித் தொடர்கள் · 21 APK தொகுப்புகள்",
+    hrs: "~82.4 hrs",
+    desc: "PC இல்லாமல் மொபைலிலிருந்தே APK உருவாக்கம் மற்றும் CI/CD-ஐ நிர்வகிக்கும் கட்டுப்பாட்டு ஸ்டுடியோக்கள் உருவாக்கப்பட்டுள்ளன. சென்சார்/Gyro சார்ந்த 3D கடிகாரம், வால்பேப்பர் மற்றும் ShellFree 3D இடைமுகச் செயலிகள் (Play Store 2027 இலக்கு) இதில் அடங்கும்.",
+    tags: ["Android", "Sensor/Gyro 3D", "Mobile CI/CD", "ShellFree"]
+  },
+  {
+    title: "தமிழ், இலக்கியம் & கல்வி AI",
+    meta: "26 பணித் தொடர்கள்",
+    hrs: "~33.5 hrs",
+    desc: "தமிழ் யாப்பு/சந்தக் கணித ஆய்வுகள், சித்திரக்கவி ஆய்விதழ், மற்றும் கர்நாடக இசை-கணித AI ஸ்டுடியோ ஆகியவை வடிவமைக்கப்பட்டுள்ளன. வகுப்பு 6–12 மாணவர்களுக்காக ஆஃப்லைனில் இயங்கும் பாடத்திட்டத் தரவுக் கட்டமைப்புகளும் உருவாக்கப்பட்டுள்ளன.",
+    tags: ["Tamil Math", "Carnatic AI", "EdTech", "Offline JSON"]
+  },
+  {
+    title: "பாதுகாப்பு, குறியாக்கம் & ஆப் தணிக்கை",
+    meta: "22 பணித் தொடர்கள்",
+    hrs: "~7.2 hrs",
+    desc: "ஆஃப்லைன் உரிமச் சரிபார்ப்பு, Anti-Tamper பாதுகாப்புக் கவசங்கள், வலை/APK அனுமதி ஸ்கேனர்கள் மற்றும் AES-256 காப்பகக் கருவிகள் கட்டமைக்கப்பட்டுள்ளன.",
+    tags: ["AES-256", "App Audit", "Anti-Tamper", "Offline Security"]
+  },
+  {
+    title: "3D உலகங்கள், ஆடியோ & AR R&D",
+    meta: "17 பணித் தொடர்கள் · 8,956 WAV ஆடியோ",
+    hrs: "~128.6 hrs",
+    desc: "Offline Three.js 3D அறிவு உலகங்கள், தடையற்ற மொபைல் தமிழ் பேச்சு இயந்திரம் மற்றும் ARCore/WebXR அறை சோதனைகள் இதில் உருவாக்கப்பட்டுள்ளன. கண்ணாடியற்ற 3D (Lenticular) காட்சிச் சோதனைகளும் அனிமேஷன் ஸ்டுடியோக்களும் இதில் சேரும்.",
+    tags: ["Three.js", "Mobile Speech", "AR/WebXR", "Spatial Audio"]
+  },
+  {
+    title: "வணிகம் & நிகழ்வு தானியக்கம்",
+    meta: "10 பணித் தொடர்கள்",
+    hrs: "~4.9 hrs",
+    desc: "நிகழ்வு மேலாண்மை, ஆஃப்லைன் Quotation/பில் கருவிகள் மற்றும் சந்தை/வணிகப் பணிப்பாய்வுகள் உருவாக்கப்பட்டுள்ளன. அன்றாட வணிகப் பணிகளை மொபைலிலிருந்தே வேகமாகவும் சீராகவும் இயக்கும் கருவிகளாக இவை வடிவமைக்கப்பட்டுள்ளன.",
+    tags: ["Automation", "Offline Tools", "Workflow"]
+  },
+  {
+    title: "AI ஆளுகை, கருவிகள் & பொது R&D",
+    meta: "6 பணித் தொடர்கள் · Fallback பிரிவு",
+    hrs: "~563.3 hrs (fallback)",
+    desc: "பல AI முகவர் ஒருங்கிணைப்பு, GR Approve Gate, Non-Destructive Versioning மற்றும் Red-Team தணிக்கைகள் இதில் அடங்கும். keyword அடிப்படையில் தனியாகப் பிரிக்க இயலாத பொது R&D மற்றும் கட்டமைப்புப் பணிகள் அனைத்தும் இந்த fallback பிரிவில் கணக்கிடப்பட்டுள்ளன.",
+    tags: ["Governance", "Red-Team", "Multi-Agent", "Architecture"]
+  }
+];
+
+const ASSETS = [{"ext": "Docs & Books (.pdf/.docx/.txt)", "count": 198, "mb": 4474.49, "color": "#34d399"}, {"ext": "Audio (.wav)", "count": 8956, "mb": 3062.8, "color": "#38bdf8"}, {"ext": "Images (.png/.jpg)", "count": 1325, "mb": 1508.28, "color": "#a78bfa"}, {"ext": "Bundles (.zip)", "count": 2363, "mb": 1265.91, "color": "#f5b942"}, {"ext": "Other (.json/.mp3/no-ext/misc)", "count": 90, "mb": 260.91, "color": "#94a3b8"}, {"ext": "Video (.mp4)", "count": 29, "mb": 248.78, "color": "#fb7185"}, {"ext": "Android Packages (.apk)", "count": 21, "mb": 173.28, "color": "#fb923c"}, {"ext": "Web Apps (.html)", "count": 173, "mb": 65.36, "color": "#2dd4bf"}];
+
+const DEFAULT_EFFORT_DATA = {"schema": "effort_hours_2026_v1", "records_2026_counted": 20521, "records_skipped_malformed": 0, "gap_rule_minutes": 30, "pad_rule_minutes": 2.0, "total_active_hours_2026": 820.0, "active_days_2026": 244, "total_sessions_2026": 1046, "longest_session_hours": 10.9, "months_hours_2026": {"2026-01": 1.1, "2026-02": 2.2, "2026-03": 3.8, "2026-04": 0.7, "2026-05": 0.7, "2026-06": 4.6, "2026-07": 57.1, "2026-08": 19.0, "2026-09": 114.0, "2026-10": 223.3, "2026-11": 210.3, "2026-12": 183.1}, "pillar_hours_approx": {"General, Core Systems & Unclassified": 563.3, "3D, Audio & Multimodal AI": 128.6, "Android & Mobile Architecture": 82.4, "Language, Education & Research": 33.5, "Security, Privacy & Cryptography": 7.2, "Business & Event Automation": 4.9}};
+let effortData = null;
+
+function esc(val) {
+  return String(val ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+
+function num(val, fallback = 0) {
+  const n = Number(val);
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
+}
+
+function roundRectCompat(ctx, x, y, w, h, r) {
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(x, y, w, h, r);
+    return;
+  }
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function renderMonthlyBars() {
+  const el = document.getElementById("monthlyBars");
+  const maxV = Math.max(...MONTHS_2026.map(x => x.count), 1);
+  el.innerHTML = MONTHS_2026.map(x => {
+    const pct = Math.max(4, Math.round((x.count / maxV) * 100));
+    const isPeak = x.count === maxV;
+    const shortVal = x.count >= 1000 ? (x.count / 1000).toFixed(1) + "k" : String(x.count);
+    return `<div class="bar-col">
+      <div class="bar-val">${esc(shortVal)}</div>
+      <div class="bar-fill ${isPeak ? 'peak' : ''}" style="height:${pct}%"></div>
+      <div class="bar-lbl">${esc(x.lbl)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderProjects() {
+  const el = document.getElementById("projectGrid");
+  el.innerHTML = PROJECTS.map(p => `
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">${esc(p.title)}</div>
+        <div class="proj-hrs">${esc(p.hrs)}</div>
+      </div>
+      ${p.meta ? `<div class="proj-meta">${esc(p.meta)}</div>` : ""}
+      <div class="proj-desc">${esc(p.desc)}</div>
+      <div class="proj-tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    </div>
+  `).join("");
+}
+
+function renderPillars() {
+  const total = PILLARS.reduce((s, p) => s + p.count, 0) || 1;
+  document.getElementById("pillarList").innerHTML = PILLARS.map(p => {
+    const pct = ((p.count / total) * 100).toFixed(1);
+    return `<div class="pillar-item">
+      <div class="pillar-head">
+        <span>${esc(p.name)}</span>
+        <span style="color:${esc(p.color)}">${p.count} (${pct}%)</span>
+      </div>
+      <div class="track"><div class="fill" style="width:${pct}%;background:${esc(p.color)}"></div></div>
+      <div class="pillar-desc">${esc(p.desc)}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderAssets() {
+  const maxMb = Math.max(...ASSETS.map(a => a.mb), 1);
+  document.getElementById("assetList").innerHTML = ASSETS.map(a => {
+    const sz = a.mb >= 1024 ? (a.mb / 1024).toFixed(2) + " GiB" : a.mb.toFixed(0) + " MB";
+    return `<div class="asset-row">
+      <div style="flex:1;">
+        <div style="font-weight:700;">${esc(a.ext)}</div>
+        <div class="track" style="margin-top:5px;height:6px;">
+          <div class="fill" style="width:${Math.max(3, Math.round((a.mb / maxMb) * 100))}%;background:${esc(a.color)};"></div>
+        </div>
+      </div>
+      <div style="text-align:right;min-width:86px;">
+        <div style="font-weight:800;color:${esc(a.color)};">${a.count.toLocaleString()}</div>
+        <div style="font-size:10.5px;color:var(--muted);">${esc(sz)}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+
+function applyEffortData(data) {
+  if (!data || typeof data !== "object" || !Number.isFinite(Number(data.total_active_hours_2026))) {
+    throw new Error("total_active_hours_2026 மதிப்பு சரியான எண்ணாக இல்லை.");
+  }
+  effortData = data;
+  const hrs = num(data.total_active_hours_2026);
+  const days = data.active_days_2026 != null ? num(data.active_days_2026) : null;
+  const sess = data.total_sessions_2026 != null ? num(data.total_sessions_2026) : null;
+  const longest = data.longest_session_hours != null ? num(data.longest_session_hours) : null;
+
+  document.getElementById("kpiHours").textContent = hrs.toFixed(1) + "+ hrs";
+  document.getElementById("kpiHoursNote").textContent = `${days !== null ? days + "+" : "—"} நாட்கள் · ${sess !== null ? sess.toLocaleString() + "+" : "—"} அமர்வுகள்`;
+
+  document.getElementById("hoursBreakdownCard").style.display = "block";
+  const mh = (data.months_hours_2026 && typeof data.months_hours_2026 === "object") ? data.months_hours_2026 : {};
+  const entries = MONTHS_2026.map(x => ({ lbl: x.lbl, hrs: num(mh[x.m], 0) }));
+  const maxH = Math.max(...entries.map(e => e.hrs), 1);
+
+  document.getElementById("hoursBars").innerHTML = entries.map(e => {
+    const pct = Math.max(4, Math.round((e.hrs / maxH) * 100));
+    return `<div class="bar-col">
+      <div class="bar-val">${e.hrs.toFixed(0)}h</div>
+      <div class="bar-fill ${e.hrs === maxH ? 'peak' : ''}" style="height:${pct}%"></div>
+      <div class="bar-lbl">${esc(e.lbl)}</div>
+    </div>`;
+  }).join("");
+
+  const statsEl = document.getElementById("hoursStatsRow");
+  statsEl.innerHTML = "";
+  [
+    [hrs.toFixed(1) + " மணி", "மொத்த Active உழைப்பு"],
+    [days !== null ? String(days) : "—", "உழைத்த நாட்கள் (2026)"],
+    [sess !== null ? sess.toLocaleString() : "—", "மொத்த அமர்வுகள்"],
+    [longest !== null ? longest.toFixed(1) + " மணி" : "—", "நீண்ட அமர்வு"]
+  ].forEach(([val, lbl]) => {
+    const box = document.createElement("div");
+    box.className = "mini-stat";
+    const vEl = document.createElement("div"); vEl.className = "v"; vEl.textContent = val;
+    const kEl = document.createElement("div"); kEl.className = "k"; kEl.textContent = lbl;
+    box.append(vEl, kEl);
+    statsEl.appendChild(box);
+  });
+
+  const pCard = document.getElementById("pillarHoursCard");
+  const pList = document.getElementById("pillarHoursList");
+  const pObj = data.pillar_hours_approx;
+  if (pObj && typeof pObj === "object" && !Array.isArray(pObj)) {
+    const validEntries = Object.entries(pObj)
+      .map(([name, val]) => [String(name).slice(0, 60), num(val, 0)])
+      .filter(([, val]) => val > 0)
+      .sort((a, b) => b[1] - a[1]);
+    if (validEntries.length > 0) {
+      pCard.style.display = "block";
+      pList.innerHTML = "";
+      const totalP = validEntries.reduce((a, [, v]) => a + v, 0) || 1;
+      validEntries.forEach(([name, val]) => {
+        const pct = ((val / totalP) * 100).toFixed(1);
+        const item = document.createElement("div"); item.className = "pillar-item";
+        const head = document.createElement("div"); head.className = "pillar-head";
+        const sName = document.createElement("span"); sName.textContent = name;
+        const sVal = document.createElement("span"); sVal.style.color = "var(--gold)"; sVal.textContent = `${val.toFixed(1)} hrs (${pct}%)`;
+        head.append(sName, sVal);
+        const track = document.createElement("div"); track.className = "track";
+        const fill = document.createElement("div"); fill.className = "fill"; fill.style.width = `${pct}%`; fill.style.background = "var(--gold)";
+        track.appendChild(fill);
+        item.append(head, track);
+        pList.appendChild(item);
+      });
+    } else { pCard.style.display = "none"; }
+  } else { pCard.style.display = "none"; }
+  drawShareCard();
+}
+
+function drawShareCard() {
+  const c = document.getElementById("shareCanvas");
+  const ctx = c.getContext("2d");
+  const W = 1080, H = 1920;
+
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#06080e");
+  bg.addColorStop(0.55, "#101729");
+  bg.addColorStop(1, "#090c14");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const glow = ctx.createRadialGradient(840, 260, 30, 840, 260, 480);
+  glow.addColorStop(0, "rgba(245,185,66,0.22)");
+  glow.addColorStop(1, "rgba(245,185,66,0)");
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = "rgba(52,211,153,0.14)";
+  ctx.strokeStyle = "rgba(52,211,153,0.45)";
+  ctx.lineWidth = 3;
+  ctx.beginPath(); roundRectCompat(ctx, 76, 92, 460, 56, 28); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#34d399";
+  ctx.font = "800 23px -apple-system, sans-serif";
+  ctx.fillText("✦ BUILT WITH GOOGLE GEMINI · 2026", 108, 129, 398);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = "900 72px -apple-system, sans-serif";
+  ctx.fillText("MAGIC SATHISH", 76, 240, 920);
+  ctx.fillStyle = "#f5b942";
+  ctx.fillText("2026 AI ODYSSEY", 76, 322, 920);
+
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "600 28px -apple-system, sans-serif";
+  ctx.fillText("Chief AI Systems Architect · One-Man R&D Lab", 76, 376, 920);
+
+  const hoursTxt = effortData ? `${num(effortData.total_active_hours_2026).toFixed(1)}+ hrs` : "820.0+ hrs";
+  const kpis = [
+    ["20,521+", "AI INTERACTIONS (2026)", "#f5b942"],
+    [hoursTxt, "ACTIVE BUILD HOURS", "#38bdf8"],
+    ["131", "R&D WORKSTREAMS", "#34d399"],
+    ["13,155", "ASSETS (11.06 GB)", "#a78bfa"]
+  ];
+  kpis.forEach(([val, lbl, col], i) => {
+    const x = 76 + (i % 2) * 476;
+    const y = 440 + Math.floor(i / 2) * 204;
+    ctx.fillStyle = "rgba(15,23,42,0.88)";
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); roundRectCompat(ctx, x, y, 452, 174, 24); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.font = "900 60px -apple-system, sans-serif";
+    ctx.fillText(val, x + 32, y + 92, 388);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 22px -apple-system, sans-serif";
+    ctx.fillText(lbl, x + 32, y + 138, 388);
+  });
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = "800 32px -apple-system, sans-serif";
+  ctx.fillText("MONTHLY ACTIVITY (JAN → DEC 2026)", 76, 930, 920);
+
+  const maxM = Math.max(...MONTHS_2026.map(m => m.count), 1);
+  MONTHS_2026.forEach((m, i) => {
+    const bx = 76 + i * 77;
+    const bh = Math.max(14, Math.round((m.count / maxM) * 320));
+    const by = 1295 - bh;
+    ctx.fillStyle = m.count === maxM ? "#f5b942" : "#38bdf8";
+    ctx.beginPath(); roundRectCompat(ctx, bx, by, 54, bh, 12); ctx.fill();
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "700 21px -apple-system, sans-serif";
+    ctx.fillText(m.lbl, bx + 12, 1338, 50);
+  });
+
+  ctx.fillStyle = "#f1f5f9";
+  ctx.font = "800 32px -apple-system, sans-serif";
+  ctx.fillText("6 CORE FOCUS PILLARS", 76, 1430, 920);
+  let py = 1485;
+  PILLARS.forEach(p => {
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); roundRectCompat(ctx, 76, py - 20, 14, 24, 4); ctx.fill();
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "700 26px -apple-system, sans-serif";
+    ctx.fillText(p.name, 108, py, 820);
+    ctx.fillStyle = p.color;
+    ctx.textAlign = "right";
+    ctx.fillText(String(p.count), 1004, py, 80);
+    ctx.textAlign = "left";
+    py += 50;
+  });
+
+  ctx.fillStyle = "#64748b";
+  ctx.font = "600 22px -apple-system, sans-serif";
+  ctx.fillText("Magic Sathish — 2026 AI Odyssey · Built with Google Gemini · v2.4.1", 76, 1848, 920);
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const t = btn.dataset.tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + t));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+const fsBtn = document.getElementById("fsBtn");
+document.addEventListener("fullscreenchange", () => {
+  fsBtn.textContent = document.fullscreenElement ? "✕" : "⛶";
+});
+fsBtn.addEventListener("click", () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+  else document.exitFullscreen?.().catch(() => {});
+});
+
+document.getElementById("toggleMethod").addEventListener("click", () => {
+  const body = document.getElementById("methodBody");
+  const open = body.classList.toggle("open");
+  document.getElementById("methodArrow").textContent = open ? "▴" : "▾";
+});
+
+
+document.getElementById("redrawBtn").addEventListener("click", drawShareCard);
+document.getElementById("downloadPngBtn").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.download = "Magic_Sathish_2026_AI_Odyssey_v2.4.1.png";
+  a.href = document.getElementById("shareCanvas").toDataURL("image/png");
+  a.click();
+});
+
+renderMonthlyBars();
+renderProjects();
+renderPillars();
+renderAssets();
+applyEffortData(DEFAULT_EFFORT_DATA);
+
+const PUBLIC_WORKS = [{"t": "ஆறாம் அறிவு ஆவணப்படத் திட்டம் (64 கட்டங்கள் — Single-Video)", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "ஆண்ட்ராய்டு மீட்பு மென்பொருள் உருவாக்கம்", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "Colab மற்றும் MCP ஒருங்கிணைப்பு ஆய்வு (Colabi)", "s": "C", "d": "2026-12", "c": "Core & Governance"}, {"t": "குழந்தைகளுக்கான அறிவியல் விடுகதைகள் (Bilingual TA+EN)", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "sub-Arivorium Procedural Room Architecture", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "AI சைக்காலஜி & ப்ராம்ட் இன்ஜினியரிங் உள்ளடக்கத் திட்டம்", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "AI வீடியோ எடிட்டிங் ஸ்டுடியோ (Prompt-Driven Kotlin + Colab)", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "3D மற்றும் 2D கேன்வாஸ் ப்ராஜெக்ட் உருவாக்கம் (THREJA)", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "ஏஐ டூல்ஸ் ஒப்பீடு மற்றும் தணிக்கை", "s": "C", "d": "2026-12", "c": "Core & Governance"}, {"t": "App Key Master — ஆஃப்லைன் உரிமம் & டெலிமெட்ரி (AKM)", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "Private Security & Runtime Shield Suite (Keyma)", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "Advanced-BLA பொது பாதுகாப்பு கவசம் (Open-Source Shield)", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "Magic MakeYo 3D Home (ShellFree 3D திட்டமிடல்)", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "GM Spark 2 — பணி ஒருங்கிணைப்பு & ஸ்கில்ஸ் ஆளுகை", "s": "A", "d": "2026-12", "c": "Core & Governance"}, {"t": "செயற்கை நுண்ணறிவு மேலாண்மை பாடத்திட்ட வழிகாட்டி", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "சாமூத்திரிகாலட்சணம் & சிற்ப சாஸ்திர ஆராய்ச்சி", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "MobPet — செல்ப்ரீ லான்ச்சர்லெஸ் மொபைல் பெட் ஆப்", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "MAYA Spark (Avatar Magic Events)", "s": "C", "d": "2026-12", "c": "Business & Events"}, {"t": "3D Audio Production Project", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "செயற்கை நுண்ணறிவு வளர்ச்சித் தொடர் (64 கட்டங்களில்)", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "வாய்ஸ் ட்ரான்ஸ்லேட்டர் (BYOK Live Translator)", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "GITTA v2.1.7 ஒத்திசைவு பிழைத் தணிக்கை", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "MCARD Web Shield Deployment", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "3D கலர் பிக்கர் (Chroma Globe v2.1.1)", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "கூகுள் பிசினஸ் சுயவிவர மேலாண்மை (GBP)", "s": "C", "d": "2026-12", "c": "Business & Events"}, {"t": "MCARD Web Profile & UI Study", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "RTRV மீட்டெடுப்பு & வடிவமைப்பு ஆய்வு", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "பொறியியல் திட்ட மேம்பாட்டு ஆய்வு (ABLA Builder)", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "பொறியியல் திட்ட மதிப்பாய்வு (ABLA Master)", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "போக்குவரத்து கட்டுப்பாட்டு AI (Tirupattur ITMS/ATCS)", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "GM ஸ்பார்க் மேனேஜர் பணி ஒருங்கிணைப்பு", "s": "A", "d": "2026-12", "c": "Core & Governance"}, {"t": "உளவியல் வகைப்பாட்டு முறை (Raw Mind Matrix)", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "oldGITTA Control Studio மேம்பாடு", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "ஏஐ டூல்ஸ் ஆராய்ச்சி", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "நாசா லூனார் கிரவுண்டிங் சவால்", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "New 3 Magic Aura Clock Update", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "7newARIVORIUM 3D World v6.7.0 → v6.8.3", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "WebApa web2apk திட்ட மேலாண்மை", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "Neural Voice Programmatic Canvas Engine", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "Money Manager மேம்படுத்தல் (v2.2.1)", "s": "C", "d": "2026-12", "c": "Business & Events"}, {"t": "நியூ3 ஆதவன் அகாடமி v2.9.7 உருவாக்கம்", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "SKILLS AI Council Repository Access", "s": "C", "d": "2026-12", "c": "Core & Governance"}, {"t": "LENTY லென்டிகுலர் ஷீட் 3D வீடியோ", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "லென்டிகுலர் ஷீட் 3D வீடியோ (தொழில்நுட்பம்)", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "Call Screening AI App Planning", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "KEYMA Key Master & Security Registry", "s": "C", "d": "2026-12", "c": "Security & Keyma"}, {"t": "Old 2 MAGIC 3D CLOCK Multi-Clock", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "new2Lucky Dangle ShellFree2 Management", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "MinimAI Personal AI Assistant", "s": "C", "d": "2026-12", "c": "3D, Audio & AI"}, {"t": "FiMa (FIMO / FIMSTA / FIMYO)", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "CHITHIRAKAVI RnD Studio v1.0.0", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "யாப்பதிகாரம் (Yaappi / Raga Math)", "s": "C", "d": "2026-12", "c": "Tamil, Edu & Research"}, {"t": "Rooma Alive 3D Room Wallpaper", "s": "C", "d": "2026-12", "c": "Android & Kotlin"}, {"t": "துதி (Gyro Hanging Bell v1.1.1)", "s": "C", "d": "2026-11", "c": "3D, Audio & AI"}, {"t": "Small Office Automation Project", "s": "C", "d": "2026-11", "c": "Business & Events"}, {"t": "old 1 Lucky Dangle Project Init", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "Kotlin ARCore செயலி வடிவமைப்பு", "s": "C", "d": "2026-11", "c": "3D, Audio & AI"}, {"t": "oldGR GITTA GitHub Controller Ops", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "Project T (XAUUSD & Nifty 50)", "s": "C", "d": "2026-11", "c": "Business & Events"}, {"t": "BTBOT Project T Backtest", "s": "C", "d": "2026-11", "c": "Business & Events"}, {"t": "TRADAA Trading Strategy Mentorship", "s": "C", "d": "2026-11", "c": "Business & Events"}, {"t": "கூகுள் டிரைவ் கோப்பு இடமாற்றம்", "s": "C", "d": "2026-11", "c": "Core & Governance"}, {"t": "ஷெல்ஃப்ரீ 3D ஆர்க்கிடெக்சர் ஆராய்ச்சி", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "1 Magic Aura 3D Clock Space v1.0.0", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "3Pomodoro 3D Clock Baseline", "s": "C", "d": "2026-11", "c": "3D, Audio & AI"}, {"t": "Old 6→7 ARIVORIUM 3D World v6.1.9", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "Arivorium 3D World Project Setup", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "சாணக்கியா மூன்று பணி ஒருங்கிணைப்பு", "s": "C", "d": "2026-11", "c": "Tamil, Edu & Research"}, {"t": "RTRV Vortex Vault Implementation", "s": "C", "d": "2026-11", "c": "Security & Keyma"}, {"t": "டெசராக்ட் டைம் பாக்ஸிங் ஆப் v2.6.0", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "Magic Sathish Offline Converter v1.3.0", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "MyTube Forge திட்ட வடிவமைப்பு (v1.4.9)", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "Pocket e-Reader App v4", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "KAPS ஆண்ட்ராய்டு பாதுகாப்பு செயலி", "s": "C", "d": "2026-11", "c": "Security & Keyma"}, {"t": "ZipEN Root கோப்பு மேலாண்மை", "s": "C", "d": "2026-11", "c": "Security & Keyma"}, {"t": "ZipEN2 & ZipAnja மேம்பாடு", "s": "C", "d": "2026-11", "c": "Security & Keyma"}, {"t": "ZipEN திட்டக் கோப்பு தணிக்கை", "s": "C", "d": "2026-11", "c": "Security & Keyma"}, {"t": "MyTube API கட்டமைப்பு ஆய்வு", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "MyTube பொது பதிப்பு மேம்பாடு", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "old 3 Aadhavan Academy", "s": "C", "d": "2026-11", "c": "Tamil, Edu & Research"}, {"t": "MARKY மார்க்கெட்டிங் & ஆய்வு", "s": "C", "d": "2026-11", "c": "Business & Events"}, {"t": "மார்க்கெட்டிங் & வருவாய் மேம்பாட்டுத் திட்டம்", "s": "C", "d": "2026-11", "c": "Business & Events"}, {"t": "GITTA கிட்ஹப் களஞ்சிய மேலாண்மை", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "ஆதவன் அகாடமி பாடத்திட்டம் v2.9.4", "s": "C", "d": "2026-11", "c": "Tamil, Edu & Research"}, {"t": "5.0 அறிவோரியம் கட்டமைப்பு பராமரிப்பு", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "அறிவோரியம் 3D வேர்ல்ட் தரவு மீட்பு", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "4.0 அறிவோரியம் 3D மாடுலர் கட்டமைப்பு", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "அறிவோரியம் 3D லோகோ ஆய்வு", "s": "C", "d": "2026-11", "c": "3D, Audio & AI"}, {"t": "ஆப் பாதுகாப்பு சரிபார்ப்பு ஆய்வு", "s": "C", "d": "2026-11", "c": "Security & Keyma"}, {"t": "Arivorium 3rd Edition Discussions", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "Lucky Browser / Standalone HTML", "s": "C", "d": "2026-11", "c": "Android & Kotlin"}, {"t": "oldHTML-ஐ APK ஆக மாற்றும் கருவி", "s": "C", "d": "2026-10", "c": "Android & Kotlin"}, {"t": "அறிவோரியம் திட்ட மேம்பாட்டு ஆய்வு", "s": "C", "d": "2026-10", "c": "Android & Kotlin"}, {"t": "NESTY 2 பணி கட்டமைப்பு", "s": "C", "d": "2026-10", "c": "Core & Governance"}, {"t": "NESTY 1 கூகுள் டிரைவ் நெஸ்ட்டட் ஃபோல்டர்", "s": "C", "d": "2026-10", "c": "Core & Governance"}, {"t": "ஆதவன் அகாடமி v2.6.2 → v2.9.3", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "ஆதவன் அகாடமி AI கேள்வி மையம் v2.6.2", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "Krishi 2 கட்டமைப்பு விதிகள் ஆய்வு", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "தமிழ்நாடு சமச்சீர் கல்வி பாடத்திட்டம்", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "Dropbox → Google Drive இடமாற்றம்", "s": "C", "d": "2026-10", "c": "Core & Governance"}, {"t": "Pocket E-Reader Project Updates", "s": "C", "d": "2026-10", "c": "Android & Kotlin"}, {"t": "WERPI ARIVORIUM Knowledge Universe", "s": "X", "d": "2026-10", "c": "Android & Kotlin"}, {"t": "DESD 6-10 பாடத்திட்ட தணிக்கை", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "VEPWA & UPK கிரிப்டோகிராஃபிக் கட்டமைப்பு", "s": "C", "d": "2026-10", "c": "Security & Keyma"}, {"t": "டெசராக்ட் டைம்பாக்ஸிங் வணிகத் திட்டம்", "s": "C", "d": "2026-10", "c": "Business & Events"}, {"t": "Medhamai Concept Research", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "UPK & VEPWA Prototype Lab (Spark-Mirror)", "s": "C", "d": "2026-10", "c": "Security & Keyma"}, {"t": "VEPWA Technology Patent Strategy", "s": "C", "d": "2026-10", "c": "Security & Keyma"}, {"t": "Chaanakya DESD SCIL திட்ட வடிவமைப்பு", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "RTRV NextGen Studio Development", "s": "C", "d": "2026-10", "c": "Security & Keyma"}, {"t": "Class 10 English Course Material", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "Class 10 Social Science Development", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "Class 10 Tamil Lesson Preparation", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "Class 10 Mathematics Unit Development", "s": "C", "d": "2026-10", "c": "Tamil, Edu & Research"}, {"t": "Mastery of Magic Satish Cipher Concepts", "s": "C", "d": "2026-10", "c": "Security & Keyma"}, {"t": "DRM Secure Web App Container (DRMA)", "s": "C", "d": "2026-09", "c": "Security & Keyma"}, {"t": "Calculator Privacy Vault Concept", "s": "C", "d": "2026-09", "c": "Security & Keyma"}, {"t": "Yadhavan AI Tuition Center Planning", "s": "C", "d": "2026-09", "c": "Tamil, Edu & Research"}, {"t": "Leader Spark DESD Di SCIL", "s": "C", "d": "2026-09", "c": "Tamil, Edu & Research"}, {"t": "Krishi Digital India ChatGPT Impl", "s": "C", "d": "2026-09", "c": "Tamil, Edu & Research"}, {"t": "Digital India Student Innovation Hub", "s": "C", "d": "2026-09", "c": "Tamil, Edu & Research"}, {"t": "V6.0 Ptags மேம்பாட்டு பணிகள்", "s": "C", "d": "2026-09", "c": "Security & Keyma"}, {"t": "duplicated V6.0 Ptags மேம்பாடு", "s": "C", "d": "2026-09", "c": "Security & Keyma"}, {"t": "Web Development Project Setup (Projector)", "s": "C", "d": "2026-09", "c": "3D, Audio & AI"}, {"t": "Cardecks Web App Generation v4.3.1", "s": "C", "d": "2026-09", "c": "3D, Audio & AI"}, {"t": "Calculator Privacy Lock Research", "s": "C", "d": "2026-09", "c": "Security & Keyma"}, {"t": "Easter Egg Animation Studio", "s": "C", "d": "2026-09", "c": "3D, Audio & AI"}, {"t": "64 கார்ட் மேஜிக் பிழைத்திருத்தம்", "s": "C", "d": "2026-09", "c": "3D, Audio & AI"}, {"t": "Tamil Language Hypnotism Course", "s": "C", "d": "2026-09", "c": "Tamil, Edu & Research"}, {"t": "Card Trick Manual Compilation", "s": "C", "d": "2026-09", "c": "3D, Audio & AI"}, {"t": "Lucky Dangle Chrome Extension", "s": "C", "d": "2026-09", "c": "Android & Kotlin"}];
+const WORK_CAT_COLORS = {
+  "Android & Kotlin": "#38bdf8",
+  "Tamil, Edu & Research": "#34d399",
+  "Security & Keyma": "#fb7185",
+  "3D, Audio & AI": "#a78bfa",
+  "Business & Events": "#f5b942",
+  "Core & Governance": "#fb923c"
+};
+const WORK_STATUS_LABEL = { "C": "நிறைவு", "A": "நடப்பில்", "X": "நிறுத்தம்" };
+let activeWorkCat = "ALL";
+
+function renderWorkChips() {
+  const counts = {};
+  PUBLIC_WORKS.forEach(w => { counts[w.c] = (counts[w.c] || 0) + 1; });
+  const cats = [["ALL", `அனைத்தும் (${PUBLIC_WORKS.length})`]].concat(
+    Object.keys(WORK_CAT_COLORS).map(c => [c, `${c} (${counts[c] || 0})`])
+  );
+  const el = document.getElementById("worksChips");
+  if (!el) return;
+  el.innerHTML = cats.map(([k, lbl]) =>
+    `<button type="button" class="filter-chip ${activeWorkCat === k ? "active" : ""}" data-cat="${esc(k)}">${esc(lbl)}</button>`
+  ).join("");
+  el.querySelectorAll(".filter-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeWorkCat = btn.getAttribute("data-cat") || "ALL";
+      renderWorkChips();
+      renderWorks();
+    });
+  });
+}
+
+function renderWorks() {
+  const grid = document.getElementById("worksGrid");
+  const cnt = document.getElementById("worksCount");
+  const inp = document.getElementById("worksSearch");
+  if (!grid || !cnt) return;
+  const q = (inp ? inp.value : "").trim().toLowerCase();
+  const filtered = PUBLIC_WORKS.filter(w => {
+    const catOk = activeWorkCat === "ALL" || w.c === activeWorkCat;
+    const qOk = !q || w.t.toLowerCase().includes(q) || w.c.toLowerCase().includes(q) || w.d.includes(q);
+    return catOk && qOk;
+  });
+  cnt.textContent = `காண்பிப்பது: ${filtered.length} / ${PUBLIC_WORKS.length} படைப்புகள்`;
+  grid.innerHTML = filtered.map(w => {
+    const col = WORK_CAT_COLORS[w.c] || "#94a3b8";
+    const stLbl = WORK_STATUS_LABEL[w.s] || w.s;
+    const stCls = "st-" + (WORK_STATUS_LABEL[w.s] ? w.s : "X");
+    return `<div class="work-card">
+      <div class="work-title">${esc(w.t)}</div>
+      <div class="work-meta">
+        <span class="work-cat" style="color:${esc(col)}">${esc(w.c)} · ${esc(w.d)}</span>
+        <span class="work-st ${esc(stCls)}">${esc(stLbl)}</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+const ws = document.getElementById("worksSearch");
+if (ws) ws.addEventListener("input", renderWorks);
+renderWorkChips();
+renderWorks();
+</script>
+</body>
+</html>
