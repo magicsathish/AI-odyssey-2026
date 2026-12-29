@@ -3,16 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Magic Sathish — 2026 AI Odyssey (v2.4.1)</title>
+<title>Magic Sathish — 2026 AI Odyssey (v2.4.3)</title>
+<link rel="canonical" href="https://magicsathish.github.io/AI-odyssey-2026/">
 <meta name="description" content="Magic Sathish — 2026 AI Odyssey: 131 Spark Works, 13,155 Digital Assets (11.06 GB), and 820+ Active Build Hours — 100% Mobile-Only R&D Lab Built with Google Gemini.">
+<meta property="og:url" content="https://magicsathish.github.io/AI-odyssey-2026/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Magic Sathish — 2026 AI Odyssey">
 <meta property="og:title" content="Magic Sathish — 2026 AI Odyssey">
 <meta property="og:description" content="131 Spark Works · 13,155 Assets (11.06 GB) · 820+ Active Hrs · Mobile-Only One-Man R&D Lab Built with Google Gemini.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="./banner.png">
+<meta property="og:image" content="https://magicsathish.github.io/AI-odyssey-2026/og-banner.jpg">
+<meta property="og:image:secure_url" content="https://magicsathish.github.io/AI-odyssey-2026/og-banner.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="756">
+<meta property="og:image:alt" content="Magic Sathish — 2026 AI Odyssey Banner">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Magic Sathish — 2026 AI Odyssey">
 <meta name="twitter:description" content="131 Spark Works · 13,155 Assets (11.06 GB) · 820+ Hrs · Built with Google Gemini.">
-<meta name="twitter:image" content="./banner.png">
+<meta name="twitter:image" content="https://magicsathish.github.io/AI-odyssey-2026/og-banner.jpg">
 <style>
   :root {
     --bg: #06080e;
@@ -238,6 +246,20 @@
   .st-C { background: rgba(52,211,153,0.12); color: #6ee7b7; border-color: rgba(52,211,153,0.3); }
   .st-A { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.32); }
   .st-X { background: rgba(148,163,184,0.14); color: #cbd5e1; border-color: rgba(148,163,184,0.28); }
+  .hero-banner-wrap {
+    margin: -2px -2px 14px -2px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(245,185,66,0.28);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+    background: #0a1628;
+  }
+  .hero-banner-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
 </style>
 </head>
 <body>
@@ -247,7 +269,7 @@
     <div class="brand-mark">26</div>
     <div>
       <div class="brand-title">Magic Sathish — 2026 AI Odyssey</div>
-      <div class="brand-sub"><span class="shield-dot"></span> Built with Google Gemini · v2.4.1</div>
+      <div class="brand-sub"><span class="shield-dot"></span> Built with Google Gemini · v2.4.3</div>
     </div>
   </div>
   <button class="icon-btn" id="fsBtn" title="Fullscreen">⛶</button>
@@ -258,6 +280,9 @@
   <!-- TAB 1: OVERVIEW -->
   <section class="tab-panel active" id="tab-overview">
     <div class="hero-bento">
+      <div class="hero-banner-wrap">
+        <img class="hero-banner-img" src="./banner.png" alt="Magic Sathish — 2026 AI Odyssey Banner" loading="eager" />
+      </div>
       <div class="pill-tag">✦ Built with Google Gemini · 2026 AI Portfolio</div>
       <h1>Magic Sathish<br>2026 AI Odyssey</h1>
       <div class="hero-sub">Sathish Kumar Pazhanisamy · Chief AI Systems Architect · Mobile-Only One-Man R&amp;D Lab</div>
@@ -448,7 +473,7 @@
     </div>
   </section>
 
-  <div class="footer-note">Magic Sathish — 2026 AI Odyssey · Built with Google Gemini · v2.4.1 · 100% Offline</div>
+  <div class="footer-note">Magic Sathish — 2026 AI Odyssey · Built with Google Gemini · v2.4.3 · 100% Offline</div>
 </main>
 
 <nav class="bottom-nav">
@@ -775,7 +800,7 @@ function drawShareCard() {
 
   ctx.fillStyle = "#64748b";
   ctx.font = "600 22px -apple-system, sans-serif";
-  ctx.fillText("Magic Sathish — 2026 AI Odyssey · Built with Google Gemini · v2.4.1", 76, 1848, 920);
+  ctx.fillText("Magic Sathish — 2026 AI Odyssey · Built with Google Gemini · v2.4.3", 76, 1848, 920);
 }
 
 document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -806,7 +831,7 @@ document.getElementById("toggleMethod").addEventListener("click", () => {
 document.getElementById("redrawBtn").addEventListener("click", drawShareCard);
 document.getElementById("downloadPngBtn").addEventListener("click", () => {
   const a = document.createElement("a");
-  a.download = "Magic_Sathish_2026_AI_Odyssey_v2.4.1.png";
+  a.download = "Magic_Sathish_2026_AI_Odyssey_v2.4.3.png";
   a.href = document.getElementById("shareCanvas").toDataURL("image/png");
   a.click();
 });
